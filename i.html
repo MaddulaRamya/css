@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Instant Restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Crimson+Text&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  
+}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  color:#333;
+  
+}
+
+
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(0,0,0,0.7);
+  z-index:1000;
+}
+
+nav{
+  display:flex;
+  justify-content:center;
+  padding:15px;
+}
+
+nav a{
+  color:white;
+  margin:0 15px;
+  text-decoration:none;
+  letter-spacing:2px;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#f39c12;
+}
+
+
+.hero{
+  height:100vh;
+  background:url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0") center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color: maroon;
+  position:relative;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  background:#f39c12;
+}
+
+.hero-content{
+  position:relative;
+}
+
+.hero h1{
+  font-size:48px;
+}
+
+.hero p{
+  font-family:'Crimson Text',serif;
+  font-size:20px;
+}
+
+.reserve-btn{
+  padding:14px 35px;
+  background:#f39c12;
+  color:white;
+  text-decoration:none;
+  border-radius:4px;
+  font-weight:bold;
+  display:inline-block;
+  margin-top:40px;
+}
+
+.reserve-btn:hover{
+  background:#d68910;
+}
+
+section{
+  padding:80px 10%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+  letter-spacing:2px;
+}
+
+
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.about img{
+  width:100%;
+  border-radius:5px;
+}
+
+.menu-section{
+  max-width:1100px;
+  margin:auto;
+}
+
+input[type="radio"]{
+  display:none;
+}
+
+.menuu{
+    background-color: lightgray;
+}
+
+.menu-tabs{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.menu-tabs label{
+  display:inline-block;
+  padding:14px 35px;
+  border:1px solid darkslategrey;
+  margin:0 10px;
+  letter-spacing:3px;
+  cursor:pointer;
+}
+
+#food:checked ~ .menu-tabs label[for="food"],
+#drinks:checked ~ .menu-tabs label[for="drinks"],
+#salads:checked ~ .menu-tabs label[for="salads"]{
+  border:1px solid #f39c12;
+}
+
+.menu-content{
+  display:none;
+}
+
+#food:checked ~ .food,
+#drinks:checked ~ .drinks,
+#salads:checked ~ .salads{
+  display:block;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:60px;
+}
+
+.menu-item{
+  margin-bottom:30px;
+}
+
+.menu-title{
+  display:flex;
+  justify-content:space-between;
+  font-size:18px;
+  font-weight:500;
+}
+
+.menu-item p{
+  color:darkslategrey;
+  font-size:14px;
+  margin-top:6px;
+}
+
+.delicious{
+    width:100%;
+    height:600px;
+    margin-left: 0px;
+    border-radius: 50px;
+    background-image:url("./delicious.png");
+    background-size:cover;
+    /* background-position:center; */
+    background-repeat:no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    position:relative;
+    color:white;
+    padding-left:10%;  
+    font-size: larger;
+    font-style: italic;
+}
+
+
+.gallery-section{
+  padding:80px 10%;
+}
+
+.gallery{
+  column-count:3;
+  column-gap:10px;
+}
+
+.gallery img{
+  height: 300px;
+  width:400px;
+  margin-bottom:20px;
+  border-radius:6px;
+  display:block;
+  transition:transform 0.3s ease;
+}
+
+.gallery img:hover{
+  transform:scale(1.03);
+}
+
+
+.events{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.event-card{
+  background:#f9f9f9;
+  border-radius:6px;
+  overflow:hidden;
+}
+
+.event-card img{
+  width:100%;
+  height:300px;  
+  object-fit:cover;
+}
+
+.event-card div{
+  padding:25px;
+}
+
+.event-card:hover img {
+  transform: scale(1.05);
+}
+
+.contact-form{
+  margin-top: 0px;
+  max-width:600px;
+  margin:auto;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:12px 30px;
+  background:#f39c12;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+
+
+footer{
+  background:#222;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
+
+#contact{
+  padding:80px 10%;
+  background-image: url("./Gemini_Generated_Image_gl27kygl27kygl27.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:40px;
+  letter-spacing:2px;
+}
+
+
+.contact-form{
+  max-width:500px;
+  margin:auto;
+}
+
+.input-box{
+  position:relative;
+  margin-bottom:20px;
+}
+
+.input-box ion-icon{
+  position:absolute;
+  top:50%;
+  left:12px;
+  transform:translateY(-50%);
+  font-size:20px;
+  color:#f39c12;
+}
+
+.input-box textarea + ion-icon{
+  top:22px;
+  transform:none;
+}
+
+.input-box input,
+.input-box textarea{
+  width:100%;
+  padding:12px 12px 12px 45px;
+  border:1px solid #ccc;
+  border-radius:4px;
+  font-size:14px;
+}
+
+
+button{
+  padding:12px 30px;
+  background:#f39c12;
+  border:none;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+  border-radius:4px;
+}
+
+button:hover{
+  background:#d68910;
+}
+
+
+.testimonials{
+  background:lightgrey;
+  padding:100px 10%;
+}
+
+.testimonials h2{
+  text-align:center;
+  letter-spacing:6px;
+  font-weight:300;
+  margin-bottom:80px;
+}
+
+.testimonial-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:60px;
+  text-align:center;
+}
+
+.testimonial{
+  font-family:'Crimson Text', serif;
+}
+
+.testimonial .quote{
+  font-size:60px;
+}
+
+.testimonial p{
+  font-size:18px;
+  line-height:1.8;
+  margin:30px 0 50px;
+}
+
+.testimonial img{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.testimonial span{
+  color:#777;
+}
+
+.footer{
+  background:#fff;
+  text-align:center;
+  padding:60px 20px;
+}
+
+.footer .social-icons{
+  margin-bottom:25px;
+}
+
+.footer .social-icons a{
+  display:inline-block;
+  margin:0 12px;
+  color:#000;
+  font-size:18px;
+  text-decoration:none;
+  transition:color 0.3s ease, transform 0.3s ease;
+}
+
+.footer .social-icons a:hover{
+  color:#f39c12;
+  transform:translateY(-3px);
+}
+
+.footer p{
+  color:#9aa0a6;
+  font-size:14px;
+  letter-spacing:0.5px;
+}
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+    margin: 5px;
+  }
+
+  /* HERO SECTION */
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .reserve-btn {
+    padding: 10px 25px;
+    font-size: 14px;
+  }
+
+  /* ABOUT SECTION */
+  .about {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .about img {
+    margin-bottom: 20px;
+  }
+
+  /* MENU TABS */
+  .menu-tabs label {
+    padding: 10px 18px;
+    font-size: 12px;
+    margin: 5px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  /* DELICIOUS SECTION */
+  .delicious {
+    height: auto;
+    padding: 60px 20px;
+    border-radius: 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .delicious h1 {
+    font-size: 26px;
+  }
+
+  .delicious p {
+    font-size: 14px;
+  }
+
+  /* GALLERY */
+  .gallery {
+    column-count: 1;
+  }
+
+  .gallery img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* TESTIMONIALS */
+  .testimonial-grid {
+    gap: 40px;
+  }
+
+  .testimonial p {
+    font-size: 16px;
+  }
+
+  /* EVENTS */
+  .events {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card img {
+    height: 220px;
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 60px 20px;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 40px 10px;
+  }
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .testimonial img {
+    width: 120px;
+    height: 120px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#menu">MENU</a>
+  <a href="#" onclick="setTimeout(function(){ location.reload(); }, 2000);" 
+   style="font-style: italic; font-size: x-large;">
+   INSTANT
+</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#events">EVENTS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>The Learn Restaurant</h1>
+    <p>Good food, good taste, unforgettable moments</p>
+    <br><br><br><br>
+    <a href="#contact" class="reserve-btn">RESERVE A TABLE</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title" style="color: #f39c12;">ABOUT US</h2>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
+    <div>
+      <h1>THE <br> RESTAURANT</h1>
+      <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. <br> A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="menuu">
+    <section id="menu">
+<h2 class="section-title" style="color: #f39c12;">MENU</h2>
+
+<div class="menu-section">
+
+<input type="radio" name="menu" id="food" checked>
+<input type="radio" name="menu" id="drinks">
+<input type="radio" name="menu" id="salads">
+
+<div class="menu-tabs">
+  <label for="food" style="color: #f39c12;">FOOD</label>
+  <label for="drinks" style="color: #f39c12;">DRINKS</label>
+  <label for="salads" style="color: #f39c12;">SALADS</label>
+</div>
+
+<div class="menu-content food">
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-title"><span>Eggplant Parmigiana</span><span>$13.95</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Fried Calamari</span><span>$15.50</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Sausage and Pepper</span><span>$17.35</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Potato and Egg</span><span>$11.50</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+  </div>
+</div>
+
+<div class="menu-content drinks">
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-title"><span>Lemon Juice</span><span>$7.50</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Fresh Juices</span><span>$12.50</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Coffee/Tea</span><span>$5.35
+</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Unsweetened Tea</span><span>$12.50</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+  </div>
+</div>
+
+<div class="menu-content salads">
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-title"><span>Caesar Salad</span><span>$13.95</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Garden Salad</span><span>$15.50</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Baby Greens</span><span>$17.35</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-title"><span>Garden Salad</span><span>$11.50</span></div>
+      <p>Far far away, behind the word mountains..</p>
+    </div>
+  </div>
+</div>
+
+</div>
+</section>
+</section>
+
+<section>
+    <div class="delicious">
+        <h1>Delicious & Nutritious</h1><br>
+        <p>Far far away, behind the word mountains, far from the <br>countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+  <h2 class="section-title" style="color: #f39c12;">GALLERY</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929">
+    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929">
+    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929">
+    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2">
+    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2">
+    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929">
+    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2">
+  </div>
+</section>
+
+
+<section class="testimonials">
+<h2>WHAT PEOPLE SAYS...</h2>
+<div class="testimonial-grid">
+<div class="testimonial">
+<div class="quote">“</div>
+<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<h4>Garry Alexander</h4>
+<span>@garry</span>
+</div>
+
+<div class="testimonial">
+<div class="quote">“</div>
+<p>A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br> </p>
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<h4>Deborah Smith</h4>
+<span>@deborah</span>
+</div>
+
+<div class="testimonial">
+<div class="quote">“</div>
+<p>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.</p>
+<img src="https://randomuser.me/api/portraits/men/75.jpg">
+<h4>James Robertson</h4>
+<span>@james</span>
+</div>
+</div>
+</section>
+
+<section>
+    <div class="delicious">
+        <h1>Good Food, Good Taste</h1><br>
+        <p>Far far away, behind the word mountains, far from the <br>countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+</section>
+
+
+<section id="events">
+  <h2 class="section-title" style="color: #f39c12;">EVENTS</h2>
+  <div class="events">
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4">
+      <div>
+        <h3>Family Dinner Night</h3>
+        <p>Every Friday evening</p>
+        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. .</p>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://www.miraculousmemories.com/cdn/shop/files/IMG_0438.jpg?v=1698461201&width=1946">
+      <div>
+        <h3>Candle Light Dinner</h3>
+        <p>Every Wednesday</p>
+        <p>Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://www.rational-online.com/media/folder-for-subsidaries/en-us/en-us---blog/outdoor-patio-music-fix725x370.jpg">
+      <div>
+        <h3>Dine with live music performances</h3>
+        <p>Every Saturday evening</p>
+        <p>It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <h2 class="section-title" style="color: #f39c12;">CONTACT</h2>
+
+  <form class="contact-form">
+    <div class="input-box">
+      <ion-icon name="person-outline"></ion-icon>
+      <input type="text" placeholder="Your Name">
+    </div>
+
+    <div class="input-box">
+      <ion-icon name="mail-outline"></ion-icon>
+      <input type="email" placeholder="Your Email">
+    </div>
+
+    <div class="input-box">
+      <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+      <textarea rows="5" placeholder="Message"></textarea>
+    </div>
+
+    <button>Send Message</button>
+  </form>
+</section>
+
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tripadvisor"></i></a>
+        </div>
+        <p>© 2025 Instant Restaurant</p>
+    </footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="i.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</body>
+</html>
